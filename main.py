@@ -64,9 +64,9 @@ def check_not_empty(text: str) -> None:
 
 def check_within_limit(text: str) -> None:
     count = len(text)
-    if count > MAX_CHARS:
+    if count < 1 or count > MAX_CHARS:
         raise ValueError(
-            f"gate: entry text is {count} characters, over the {MAX_CHARS} limit"
+            f"gate: entry text is {count} characters, outside the 1-{MAX_CHARS} limit"
         )
 
 
